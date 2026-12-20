@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Centered Logo Emblem Badge (Scale and Offset for 108x108 Adaptive Safe Zone) -->
+    <!-- Squircle background centered at (54, 54), radius 24 -->
+    <path
+        android:pathData="M34,22 L74,22 C79.5,22 84,26.5 84,32 L84,72 C84,77.5 79.5,82 74,82 L34,82 C28.5,82 24,77.5 24,72 L24,32 C24,26.5 28.5,22 34,22 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="84"
+                android:endY="82"
+                android:startX="24"
+                android:startY="22"
+                android:type="linear">
+                <item android:color="#FF6366F1" android:offset="0.0" />
+                <item android:color="#FF4F46E5" android:offset="0.5" />
+                <item android:color="#FF06B6D4" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Glowing Rim -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,22 L74,22 C79.5,22 84,26.5 84,32 L84,72 C84,77.5 79.5,82 74,82 L34,82 C28.5,82 24,77.5 24,72 L24,32 C24,26.5 28.5,22 34,22 Z"
+        android:strokeWidth="2"
+        android:strokeColor="#50FFFFFF" />
+
+    <!-- Link Ring Left -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M40,40 L44,40 C47.3,40 50,42.7 50,46 C50,49.3 47.3,52 44,52 L40,52 C36.7,52 34,49.3 34,46 C34,42.7 36.7,40 40,40 Z"
+        android:strokeWidth="3"
+        android:strokeColor="#E0F2FE"
+        android:strokeLineCap="round" />
+
+    <!-- Link Ring Right -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M68,40 L64,40 C60.7,40 58,42.7 58,46 C58,49.3 60.7,52 64,52 L68,52 C71.3,52 74,49.3 74,46 C74,42.7 71.3,40 68,40 Z"
+        android:strokeWidth="3"
+        android:strokeColor="#E0F2FE"
+        android:strokeLineCap="round" />
+
+    <!-- Downward Arrow -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,34 L54,58 M43,48 L54,60 L65,48"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Bottom Base Bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,68 L66,68"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+
+</vector>

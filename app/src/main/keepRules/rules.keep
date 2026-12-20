@@ -1,0 +1,9 @@
+# ADLP R8 Keep Rules
+
+-keepclassmembers class com.breadboard.adlp.MediaParserEngine$MediaJSBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}

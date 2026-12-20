@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Light Periwinkle Squircle Background -->
+    <path
+        android:fillColor="#B4C6FF"
+        android:pathData="M12,4 L36,4 C40.4,4 44,7.6 44,12 L44,36 C44,40.4 40.4,44 36,44 L12,44 C7.6,44 4,40.4 4,36 L4,12 C4,7.6 7.6,4 12,4 Z" />
+
+    <!-- Dark Download Arrow Icon -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M24,14 L24,28 M17,21 L24,28 L31,21"
+        android:strokeWidth="3.2"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Bottom Tray Bar -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M16,33 L32,33"
+        android:strokeWidth="3.2"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round" />
+
+</vector>
