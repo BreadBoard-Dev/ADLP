@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADLP — Smart Media & Link Downloader for Android</title>
+    <meta name="description" content="Real-time web media parser, video downloader, and link extractor for Android with Material 3 dark navy UI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0F19;
+            --surface: #0D111D;
+            --card-bg: #131B2E;
+            --card-stroke: #202B46;
+            --primary: #B4C6FF;
+            --on-primary: #0F172A;
+            --text-white: #FFFFFF;
+            --text-muted: #94A3B8;
+            --text-sub: #64748B;
+            --accent-green: #10B981;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8%;
+            background: rgba(13, 17, 29, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--card-stroke);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--on-primary);
+            font-weight: 800;
+            font-size: 22px;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-sub);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background: var(--primary);
+            color: var(--on-primary);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(180, 198, 255, 0.25);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 8% 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(180, 198, 255, 0.12) 0%, rgba(11, 15, 25, 0) 70%);
+            pointer-events: none;
+        }
+
+        .badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(180, 198, 255, 0.1);
+            border: 1px solid rgba(180, 198, 255, 0.2);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 900px;
+            margin: 0 auto 24px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--on-primary);
+            padding: 16px 36px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 10px 30px rgba(180, 198, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(180, 198, 255, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            border: 1px solid var(--card-stroke);
+            color: var(--text-white);
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #1A243B;
+            border-color: var(--primary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h3 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card-feature {
+            background: var(--card-bg);
+            border: 1px solid var(--card-stroke);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card-feature:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 54px;
+            height: 54px;
+            background: rgba(180, 198, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .card-feature h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-feature p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* App Details Box */
+        .spec-box {
+            margin: 80px 8%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-stroke);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+
+        .spec-item h5 {
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spec-item p {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 8%;
+            border-top: 1px solid var(--card-stroke);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <div class="logo-icon">⬇</div>
+            <div class="logo-text">
+                <h1>A.D.L.P</h1>
+                <p>SMART MEDIA PARSER</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#specs">Specs</a>
+            <a href="PRIVACY_POLICY.md">Privacy Policy</a>
+            <a href="ADLP_v1.0.0_signed_release.apk" class="btn-nav">Download APK</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="badge-tag">⚡ ADLP Official v1.0.0 Signed Release</div>
+        <h2>Smart Media & Link Downloader for Android</h2>
+        <p>Real-time web media sniffing, live XHR/Fetch network parser, and multi-threaded download manager packaged inside a sleek dark navy Material 3 interface.</p>
+
+        <div class="hero-buttons">
+            <a href="ADLP_v1.0.0_signed_release.apk" class="btn-primary">
+                📥 Download ADLP v1.0.0 APK (Free)
+            </a>
+            <a href="https://github.com/breadboard/ADLP" class="btn-secondary">
+                View GitHub Repository
+            </a>
+        </div>
+    </section>
+
+    <!-- Key Specifications Bar -->
+    <section class="spec-box" id="specs">
+        <div class="spec-item">
+            <h5>Version</h5>
+            <p>1.0.0 Official</p>
+        </div>
+        <div class="spec-item">
+            <h5>Min Android Version</h5>
+            <p>Android 7.0 (API 24)</p>
+        </div>
+        <div class="spec-item">
+            <h5>Target SDK</h5>
+            <p>Android 17 (API 37)</p>
+        </div>
+        <div class="spec-item">
+            <h5>Package Name</h5>
+            <p>com.breadboard.ADLP</p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h3>Designed for Fast Media Discovery</h3>
+            <p>Everything you need to extract and download web media in one app.</p>
+        </div>
+
+        <div class="grid-features">
+            <div class="card-feature">
+                <div class="feature-icon">🌐</div>
+                <h4>Real-Time Media Sniffer</h4>
+                <p>Scans HTML5 video, audio, image elements, OpenGraph metadata, and dynamically rendered script links as you browse.</p>
+            </div>
+
+            <div class="card-feature">
+                <div class="feature-icon">📡</div>
+                <h4>XHR & Fetch Hook</h4>
+                <p>Injects an on-the-fly JavaScript engine into embedded web views to capture background streaming links and HLS (.m3u8) playlists.</p>
+            </div>
+
+            <div class="card-feature">
+                <div class="feature-icon">📥</div>
+                <h4>Download Manager</h4>
+                <p>Built-in multi-threaded downloader with real-time progress indicators, pause, resume, retry, and background status notifications.</p>
+            </div>
+
+            <div class="card-feature">
+                <div class="feature-icon">🎨</div>
+                <h4>Material 3 Dark Navy UI</h4>
+                <p>Clean tabbed interface separating the Web Browser and Downloads Manager with category filter chips and quick actions.</p>
+            </div>
+
+            <div class="card-feature">
+                <div class="feature-icon">🛡️</div>
+                <h4>Ad & Tracker Blocking</h4>
+                <p>Suppresses unwanted popups, telemetry trackers, and ad redirects while browsing websites.</p>
+            </div>
+
+            <div class="card-feature">
+                <div class="feature-icon">🔒</div>
+                <h4>Privacy-Focused</h4>
+                <p>Zero user tracking, zero data collection. All media links and downloads stay strictly on your local device.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            © 2026 <strong>ADLP Software</strong>. Open-Source Android Application under MIT License.
+        </div>
+        <div>
+            <a href="PRIVACY_POLICY.md">Privacy Policy</a> •
+            <a href="https://github.com/breadboard/ADLP">GitHub Source</a>
+        </div>
+    </footer>
+
+</body>
+</html>

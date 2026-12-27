@@ -18,8 +18,10 @@ local.properties
 *.jks
 *.keystore
 release.properties
-*.apk
 *.aab
+
+# Un-ignore specific release APK for GitHub Pages hosting
+!ADLP_v1.0.0_signed_release.apk
 
 # OS & IDE temporary files
 .navigation/
