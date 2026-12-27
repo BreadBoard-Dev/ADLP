@@ -41,4 +41,4 @@ ADLP does not knowingly collect any personal information from children under the
 ## 5. Contact Us
 
 If you have any questions or concerns regarding this Privacy Policy, please open an issue or contact us via our official repository:
-- **Project Repository**: [https://github.com/breadboard/ADLP](https://github.com/breadboard/ADLP)
+- **Project Repository**: [https://github.com/breadboard-dev/ADLP](https://github.com/breadboard-dev/ADLP)
